@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck (Node + Web)
+        run: npm run typecheck
+
+      - name: Build CLI, library, and web studio
+        run: npm run build
+
+      - name: Run unit & end-to-end tests
+        run: npm test
+
+      - name: Verify CLI & example programs
+        run: |
+          node dist/src/cli.js verify examples/licm_math.ol
+          node dist/src/cli.js verify examples/constant_branch.ol
+          node dist/src/cli.js verify examples/gcd.ol
+          node dist/src/cli.js verify examples/reg_pressure.ol
+          node dist/src/cli.js run constant-branch -O3 --json
+          test -f dist/web/index.html
+          test -f dist/web/bundle.js

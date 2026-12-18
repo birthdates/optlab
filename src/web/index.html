@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>optlab — Interactive SSA Compiler IR &amp; Optimization Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo-mark">λ</span>
+        <div>
+          <h1>optlab</h1>
+          <span class="subtitle">SSA Compiler IR &amp; Optimization Studio</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="field">
+          <span>Example</span>
+          <select id="example-select"></select>
+        </label>
+
+        <div class="opt-pills" id="opt-pills" role="group" aria-label="Optimization level">
+          <button data-level="O0">O0</button>
+          <button data-level="O1">O1</button>
+          <button data-level="O2">O2</button>
+          <button data-level="O3" class="active">O3</button>
+        </div>
+
+        <label class="field">
+          <span>Regs (K): <strong id="k-value">4</strong></span>
+          <input id="k-slider" type="range" min="1" max="12" value="4" />
+        </label>
+
+        <label class="field args-field">
+          <span>Args</span>
+          <input id="args-input" type="text" placeholder="10, 3, 5" />
+        </label>
+
+        <button id="run-btn" class="primary-btn">▶ Run &amp; Verify</button>
+        <span id="verify-badge" class="badge ok">SSA OK</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="pane editor-pane">
+        <div class="pane-header">
+          <span>Source (OptLang)</span>
+          <span id="fn-select-wrap" class="fn-wrap">
+            <select id="fn-select"></select>
+          </span>
+        </div>
+        <div class="editor-shell">
+          <pre id="line-numbers" aria-hidden="true">1</pre>
+          <textarea id="source-editor" spellcheck="false"></textarea>
+        </div>
+        <div id="error-banner" class="error-banner hidden"></div>
+        <div class="metrics-strip" id="metrics-strip"></div>
+      </section>
+
+      <section class="pane center-pane">
+        <nav class="tabs" id="view-tabs">
+          <button data-tab="ir" class="active">SSA IR</button>
+          <button data-tab="diff">Pass Diff</button>
+          <button data-tab="cfg">CFG Graph</button>
+          <button data-tab="dom">Dominator Tree</button>
+          <button data-tab="regalloc">RegAlloc Graph</button>
+          <button data-tab="trace">VM Trace</button>
+        </nav>
+        <div class="view-body" id="view-body"></div>
+      </section>
+
+      <aside class="pane pipeline-pane">
+        <div class="pane-header">
+          <span>Pass Pipeline</span>
+          <label class="fixpoint-toggle">
+            <input type="checkbox" id="fixpoint-toggle" />
+            <span>Fixpoint</span>
+          </label>
+        </div>
+        <div class="pipeline-list" id="pipeline-list"></div>
+        <div class="pass-notes" id="pass-notes"></div>
+      </aside>
+    </main>
+
+    <script type="module" src="./bundle.js"></script>
+  </body>
+</html>

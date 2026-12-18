@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 408" width="720" height="408">
+    <rect width="720" height="408" rx="12" fill="#0d1117"/>
+    <text x="24" y="34" fill="#e6edf3" font-size="16" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">SSA Instruction Count Reduction — O0 vs O3 (fixpoint)</text>
+    <rect x="24" y="48" width="12" height="10" rx="2" fill="#30363d"/><text x="42" y="57" fill="#8b949e" font-size="11" font-family="-apple-system, sans-serif">Baseline SSA (O0)</text>
+    <rect x="160" y="48" width="12" height="10" rx="2" fill="#3fb950"/><text x="178" y="57" fill="#8b949e" font-size="11" font-family="-apple-system, sans-serif">Optimized (-O3)</text>
+    
+        <text x="24" y="96" fill="#e6edf3" font-size="12.5" font-weight="600" font-family="ui-monospace, monospace">licm-math</text>
+        <rect x="180" y="80" width="420" height="12" rx="4" fill="#30363d"/>
+        <rect x="180" y="96" width="126.9767441860465" height="12" rx="4" fill="#3fb950"/>
+        <text x="614" y="96" fill="#8b949e" font-size="11.5" font-family="ui-monospace, monospace">43 → 13 (-70%)</text>
+      
+        <text x="24" y="148" fill="#e6edf3" font-size="12.5" font-weight="600" font-family="ui-monospace, monospace">constant-branch</text>
+        <rect x="180" y="132" width="224.65116279069764" height="12" rx="4" fill="#30363d"/>
+        <rect x="180" y="148" width="9.767441860465116" height="12" rx="4" fill="#3fb950"/>
+        <text x="614" y="148" fill="#8b949e" font-size="11.5" font-family="ui-monospace, monospace">23 → 1 (-96%)</text>
+      
+        <text x="24" y="200" fill="#e6edf3" font-size="12.5" font-weight="600" font-family="ui-monospace, monospace">gvn-cse</text>
+        <rect x="180" y="184" width="322.3255813953489" height="12" rx="4" fill="#30363d"/>
+        <rect x="180" y="200" width="107.44186046511628" height="12" rx="4" fill="#3fb950"/>
+        <text x="614" y="200" fill="#8b949e" font-size="11.5" font-family="ui-monospace, monospace">33 → 11 (-67%)</text>
+      
+        <text x="24" y="252" fill="#e6edf3" font-size="12.5" font-weight="600" font-family="ui-monospace, monospace">gcd</text>
+        <rect x="180" y="236" width="156.27906976744185" height="12" rx="4" fill="#30363d"/>
+        <rect x="180" y="252" width="97.67441860465117" height="12" rx="4" fill="#3fb950"/>
+        <text x="614" y="252" fill="#8b949e" font-size="11.5" font-family="ui-monospace, monospace">16 → 10 (-38%)</text>
+      
+        <text x="24" y="304" fill="#e6edf3" font-size="12.5" font-weight="600" font-family="ui-monospace, monospace">fibonacci</text>
+        <rect x="180" y="288" width="253.953488372093" height="12" rx="4" fill="#30363d"/>
+        <rect x="180" y="304" width="126.9767441860465" height="12" rx="4" fill="#3fb950"/>
+        <text x="614" y="304" fill="#8b949e" font-size="11.5" font-family="ui-monospace, monospace">26 → 13 (-50%)</text>
+      
+        <text x="24" y="356" fill="#e6edf3" font-size="12.5" font-weight="600" font-family="ui-monospace, monospace">reg-pressure</text>
+        <rect x="180" y="340" width="234.41860465116278" height="12" rx="4" fill="#30363d"/>
+        <rect x="180" y="356" width="156.27906976744185" height="12" rx="4" fill="#3fb950"/>
+        <text x="614" y="356" fill="#8b949e" font-size="11.5" font-family="ui-monospace, monospace">24 → 16 (-33%)</text>
+      
+  </svg>

@@ -1,0 +1,55 @@
+{
+  "name": "optlab",
+  "version": "1.0.0",
+  "description": "Interactive SSA compiler IR workbench, optimization pass studio, Chaitin-Briggs register allocator, and virtual interpreter.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "./dist/src/core/index.js",
+  "types": "./dist/src/core/index.d.ts",
+  "bin": {
+    "optlab": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/core/index.d.ts",
+      "import": "./dist/src/core/index.js"
+    },
+    "./passes": {
+      "types": "./dist/src/passes/index.d.ts",
+      "import": "./dist/src/passes/index.js"
+    }
+  },
+  "scripts": {
+    "build": "npm run build:node && npm run build:web",
+    "build:node": "tsc -p tsconfig.json && chmod +x dist/src/cli.js",
+    "build:web": "node scripts/build-web.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test": "npm run build:node && node --test dist/tests/*.test.js",
+    "cli": "node dist/src/cli.js",
+    "serve": "node dist/src/cli.js serve",
+    "previews": "node scripts/generate-previews.mjs"
+  },
+  "keywords": [
+    "compiler",
+    "ssa",
+    "ir",
+    "optimization",
+    "cfg",
+    "dominators",
+    "sccp",
+    "gvn",
+    "licm",
+    "register-allocation",
+    "graph-coloring",
+    "interpreter",
+    "visualization"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}

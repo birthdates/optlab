@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 532" width="848" height="532">
+    <rect width="848" height="532" rx="12" fill="#0d1117"/>
+    <defs>
+      <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker>
+      <marker id="arr-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d29922"/></marker>
+    </defs>
+    <text x="24" y="32" fill="#e6edf3" font-size="15" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">optlab CFG — licm-math (-O3, 43 → 13 inst, -69.8%)</text>
+    <path d="M 400 166 C 400 188, 400 188, 400 210" fill="none" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arr-b)"/>
+<path d="M 400 318 C 400 340, 206 340, 206 362" fill="none" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arr-b)"/>
+<path d="M 400 318 C 400 340, 594 340, 594 362" fill="none" stroke="#58a6ff" stroke-width="1.8" marker-end="url(#arr-b)"/>
+<path d="M 376 416 C 622 416, 622 264, 570 264" fill="none" stroke="#d29922" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-y)"/>
+    
+        <rect x="230" y="58" width="340" height="108" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+        <rect x="230" y="58" width="340" height="26" rx="8" fill="#1f2733"/>
+        <rect x="230" y="76" width="340" height="8" fill="#1f2733"/>
+        <text x="242" y="75" fill="#3fb950" font-size="11.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">entry</text>
+        <text x="558" y="74" text-anchor="end" fill="#3fb950" font-size="9.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ENTRY</text>
+        <text x="242" y="102" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">%t1.1 = shl %a.0, 3</text><text x="242" y="118" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">%t2.1 = shl %b.0, 2</text><text x="242" y="134" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">%t3.1 = add %t1.1, %t2.1</text><text x="242" y="150" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">br for.cond.0</text>
+      
+        <rect x="230" y="210" width="340" height="108" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+        <rect x="230" y="210" width="340" height="26" rx="8" fill="#1f2733"/>
+        <rect x="230" y="228" width="340" height="8" fill="#1f2733"/>
+        <text x="242" y="227" fill="#d29922" font-size="11.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">for.cond.0</text>
+        <text x="558" y="226" text-anchor="end" fill="#d29922" font-size="9.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">LOOP HDR</text>
+        <text x="242" y="254" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">%i.1 = phi [ entry: 0 ], [ for.body.1: %t13.1 ]</text><text x="242" y="270" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">%sum.1 = phi [ entry: 0 ], [ for.body.1: %t10.1 </text><text x="242" y="286" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">%t0.1 = lt %i.1, %n.0</text><text x="242" y="302" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">cbr %t0.1, for.body.1, for.exit.3</text>
+      
+        <rect x="36" y="362" width="340" height="108" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+        <rect x="36" y="362" width="340" height="26" rx="8" fill="#1f2733"/>
+        <rect x="36" y="380" width="340" height="8" fill="#1f2733"/>
+        <text x="48" y="379" fill="#79c0ff" font-size="11.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">for.body.1</text>
+        
+        <text x="48" y="406" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">%t9.1 = add %sum.1, %i.1</text><text x="48" y="422" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">%t10.1 = add %t9.1, %t3.1</text><text x="48" y="438" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">%t13.1 = add %i.1, 1</text><text x="48" y="454" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">br for.cond.0</text>
+      
+        <rect x="424" y="362" width="340" height="60" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+        <rect x="424" y="362" width="340" height="26" rx="8" fill="#1f2733"/>
+        <rect x="424" y="380" width="340" height="8" fill="#1f2733"/>
+        <text x="436" y="379" fill="#79c0ff" font-size="11.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">for.exit.3</text>
+        
+        <text x="436" y="406" fill="#c9d1d9" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ret %sum.1</text>
+      
+  </svg>
